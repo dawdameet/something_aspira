@@ -32,4 +32,4 @@ venv/
 *.log
 *.lock
 target/
-out/
+out/build/
