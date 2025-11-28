@@ -14,13 +14,38 @@
         android:scaleType="fitCenter"
         android:background="#EEEEEE"
         android:contentDescription="Selected Image" />
+        
+    <RadioGroup
+        android:id="@+id/rgMode"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginTop="8dp">
+        
+        <RadioButton
+            android:id="@+id/rbLocal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Local (ML Kit)"
+            android:checked="true"
+            android:layout_marginEnd="16dp"/>
+            
+        <RadioButton
+            android:id="@+id/rbCloud"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Cloud (TrOCR)"/>
+    </RadioGroup>
+    
+
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center"
-        android:paddingTop="10dp"
+        android:paddingTop="5dp"
         android:paddingBottom="10dp">
 
         <Button
@@ -43,7 +68,7 @@
         android:layout_height="wrap_content"
         android:text="Detected Text:"
         android:textStyle="bold"
-        android:paddingTop="10dp"/>
+        android:paddingTop="5dp"/>
 
     <ScrollView
         android:layout_width="match_parent"

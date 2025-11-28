@@ -4,7 +4,7 @@
     "type": "PACKAGED_MANIFESTS",
     "kind": "Directory"
   },
-  "applicationId": "com.example.manualocr",
+  "applicationId": "com.example.autoocr",
   "variantName": "debug",
   "elements": [
     {

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.example.manualocr"
+    package="com.example.autoocr"
     android:versionCode="1"
     android:versionName="1.0" >
 
@@ -17,15 +17,15 @@
     <uses-permission
         android:name="android.permission.READ_EXTERNAL_STORAGE"
         android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.INTERNET" />
 
     <permission
-        android:name="com.example.manualocr.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+        android:name="com.example.autoocr.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
         android:protectionLevel="signature" />
 
-    <uses-permission android:name="com.example.manualocr.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" /> <!-- Although the *SdkVersion is captured in gradle build files, this is required for non gradle builds -->
+    <uses-permission android:name="com.example.autoocr.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" /> <!-- Although the *SdkVersion is captured in gradle build files, this is required for non gradle builds -->
     <!-- <uses-sdk android:minSdkVersion="14"/> -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <uses-permission android:name="android.permission.INTERNET" />
 
     <application
         android:allowBackup="true"
@@ -38,8 +38,9 @@
         android:label="Manual OCR"
         android:theme="@style/Theme.Material3.DayNight.NoActionBar" >
         <activity
-            android:name="com.example.manualocr.MainActivity"
-            android:exported="true" >
+            android:name="com.example.autoocr.MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize" >
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -64,12 +65,12 @@
 
         <provider
             android:name="com.google.mlkit.common.internal.MlKitInitProvider"
-            android:authorities="com.example.manualocr.mlkitinitprovider"
+            android:authorities="com.example.autoocr.mlkitinitprovider"
             android:exported="false"
             android:initOrder="99" />
         <provider
             android:name="androidx.startup.InitializationProvider"
-            android:authorities="com.example.manualocr.androidx-startup"
+            android:authorities="com.example.autoocr.androidx-startup"
             android:exported="false" >
             <meta-data
                 android:name="androidx.emoji2.text.EmojiCompatInitializer"

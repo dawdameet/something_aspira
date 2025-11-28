@@ -3,6 +3,9 @@ local
 id btnCamera
 id btnGallery
 id imageView
+id rbCloud
+id rbLocal
+id rgMode
 id tvResult
 layout activity_main
 xml backup_rules

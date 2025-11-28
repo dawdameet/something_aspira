@@ -1,4 +1,4 @@
-com.example.manualocr
+com.example.autoocr
 anim abc_fade_in
 anim abc_fade_out
 anim abc_grow_fade_in_from_bottom
@@ -3477,9 +3477,12 @@ id progress_circular
 id progress_horizontal
 id radio
 id ratio
+id rbCloud
+id rbLocal
 id rectangles
 id report_drawn
 id reverseSawtooth
+id rgMode
 id right
 id rightToLeft
 id right_icon

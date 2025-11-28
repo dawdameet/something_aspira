@@ -1,0 +1,12 @@
+flask
+werkzeug
+opencv-python
+numpy
+paddleocr
+transformers
+Pillow
+thefuzz
+torch
+pytorch-lightning
+scipy
+python-Levenshtein
