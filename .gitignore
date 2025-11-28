@@ -1,0 +1,35 @@
+# Gradle
+.gradle/
+/build/
+
+# IDE
+.idea/
+*.iml
+.DS_Store
+.vscode/
+
+# Android
+/local.properties
+.cxx/
+.externalNativeBuild/
+/captures
+.external_build_id
+.settings/
+.project
+.classpath
+
+# Kotlin
+*.kotlin_builtins
+*.kotlin_module
+.kapt_sources/
+
+# Python
+*.pyc
+__pycache__/
+venv/
+
+# misc
+*.log
+*.lock
+target/
+out/
