@@ -1,7 +1,9 @@
 package com.example.autoocr
 
 import android.graphics.Bitmap
+import android.graphics.ImageDecoder
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.provider.MediaStore
 import android.view.View
@@ -30,7 +32,6 @@ class MainActivity : AppCompatActivity() {
     private lateinit var btnCamera: Button
     private lateinit var btnGallery: Button
     private lateinit var rgMode: RadioGroup
-    private lateinit var rbLocal: RadioButton
 
     // Local OCR
     private val localRecognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
@@ -50,7 +51,12 @@ class MainActivity : AppCompatActivity() {
         if (uri != null) {
             imageView.setImageURI(uri)
             try {
-                val bitmap = MediaStore.Images.Media.getBitmap(this.contentResolver, uri)
+                val bitmap = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                    ImageDecoder.decodeBitmap(ImageDecoder.createSource(this.contentResolver, uri))
+                } else {
+                    @Suppress("DEPRECATION")
+                    MediaStore.Images.Media.getBitmap(this.contentResolver, uri)
+                }
                 processImage(bitmap)
             } catch (e: IOException) {
                 e.printStackTrace()
@@ -68,12 +74,18 @@ class MainActivity : AppCompatActivity() {
         btnCamera = findViewById(R.id.btnCamera)
         btnGallery = findViewById(R.id.btnGallery)
         rgMode = findViewById(R.id.rgMode)
-        rbLocal = findViewById(R.id.rbLocal)
+        btnCamera.setOnClickListener {
+            cameraLauncher.launch(null)
+        }
+
+        btnGallery.setOnClickListener {
+            galleryLauncher.launch("image/*")
+        }
     }
 
     private fun processImage(bitmap: Bitmap) {
         tvResult.text = "Processing..."
-        if (rbLocal.isChecked) {
+        if (rgMode.checkedRadioButtonId == R.id.rbLocal) {
             runLocalOCR(bitmap)
         } else {
             runCloudOCR(bitmap)

@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example.manualocr"
+    namespace = "com.example.autoocr"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.example.manualocr"
+        applicationId = "com.example.autoocr"
         minSdk = 24
         targetSdk = 34
         versionCode = 1
@@ -35,6 +35,7 @@ dependencies {
     implementation("androidx.appcompat:appcompat:1.6.1")
     implementation("com.google.android.material:material:1.11.0")
     implementation("androidx.constraintlayout:constraintlayout:2.1.4")
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")
     
     // ML Kit Text Recognition (Bundled version for offline support)
     implementation("com.google.mlkit:text-recognition:16.0.1")
