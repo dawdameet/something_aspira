@@ -1,0 +1,10 @@
+Flask
+opencv-python
+numpy
+paddleocr
+transformers
+Pillow
+thefuzz
+python-Levenshtein
+torch
+Werkzeug
